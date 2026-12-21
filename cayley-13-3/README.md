@@ -145,6 +145,24 @@ t, 300 s at the other t values, and 20 min for groups 21, 44 and 45. The 122 sol
   600 s: groups 10, 11, 12, 25 (t = 1), 20, 22, 26, 43, 46 (t = 3), 34 (t = 5), 101 (t = 3, 5), and 44 at t = 1.
   This is a heuristic search, **not a proof of completeness**.
 
+## Order 816: classification
+
+All 200 non-abelian groups of order 816 were screened for 5 s at each t = 1, 3, 5, 7 (675 (group, t) pairs).
+The 76 pairs within 10 vertices of diameter 3 (or within 8 in an earlier 60 s screen) got 120 s runs that logged
+every solution; the 8 pairs then within 2 got 600 s, and `SmallGroup(816,191)` got 2 × 600 s at t = 3.
+Five more generating sets came from an exhaustive search of all lifts of the record's coset pattern modulo
+G' = C17 (`tools/liftsearch.c`). The 8 distinct generating sets found give **1 isomorphism class**:
+
+| Class | Group | Structure | Involutions in G | t | Distance distribution | \|Aut(Γ)\| | Generating sets found | Edge list | Generating sets |
+|------:|-------|-----------|:---:|:---:|-----------------------|:---:|:---:|-----------|-----------------|
+| 1 | `SmallGroup(816,191)` | C6 × (C17 ⋊ C8) | 35 | 3 | 1, 13, 156, 646 | 816 | 8 | [`class1_edges.txt`](order816/class1_edges.txt) | [`class1_gensets.txt`](order816/class1_gensets.txt) |
+
+* Class 1 is the record graph: `order816/class1_edges.txt` has the same edge set as `graphs/edges_13_3_816.txt`.
+* Solutions are rare even in group 191: none in 120 s runs at any t, 2 in 2 × 600 s at t = 3.
+* Closest unsolved pairs after 600 s: group 188 ≅ C17 ⋊ (A4 ⋊ C4) at t = 5 (1 vertex short); groups 108, 185,
+  192, 91 (t = 3), 186 (t = 1, 3) and 187 (t = 7) (2 short).
+  This is a heuristic search, **not a proof of completeness**.
+
 ## Method
 
 * Every group of the given order is exported from the GAP SmallGroups library as a right-regular permutation
@@ -162,6 +180,14 @@ t, 300 s at the other t values, and 20 min for groups 21, 44 and 45. The 122 sol
 * Deeper re-screen (order 816 found here): every non-abelian group of order 812–830 that came within 25 vertices
   in the short screens got 60 s at each t = 1, 3, 5 (restarts every 15 s, `search2` mode 4). The order-816 graph
   turned up in `SmallGroup(816,191)` at t = 3, a group that was 8 short in its earlier 4 s screen.
+* Search above 816: the non-abelian groups of orders 818–830 within 25, and of orders 831–860 within 14, in the
+  short screens got 60 s at each t = 1, 3, 5 (about half of the 831–860 groups within 15–20 as well). The closest
+  misses, `SmallGroup(832,181)` ≅ C16 × (C13 ⋊ C4) at t = 1 (best 1 vertex short over about 200 runs of
+  15–20 s) and groups 832#248, 832#1076, 840#140, 840#178 (2 short), got 900 s runs without success.
+* `tools/liftsearch.c` enumerates every generating set with a given image in G/K (K a small normal subgroup,
+  e.g. G' = C13 or C17), modulo the automorphisms of G that fix every coset of K (`tools/liftexport.g`).
+  On the tabu search's near misses it never improved the tabu result, so the tabu search already finds the best
+  lift of the coset pattern it reaches.
 * All of this is heuristic: no search here proves that a larger Cayley graph does not exist.
 
 ## Tools
@@ -176,3 +202,5 @@ t, 300 s at the other t values, and 20 min for groups 21, 44 and 45. The 122 sol
 | `tools/check_edges.py` | check regularity and diameter of an edge list (BFS from every vertex) |
 | `tools/classify.py` | sort solutions into isomorphism classes with nauty (`labelg`, `dreadnaut`) |
 | `tools/g6check.py` | decode and check graph6 output |
+| `tools/liftsearch.c` | exhaustive search of all lifts of a coset pattern modulo a normal subgroup K |
+| `tools/liftexport.g` | export coset labels and the automorphisms fixing every coset of K (for `liftsearch.c`) |
