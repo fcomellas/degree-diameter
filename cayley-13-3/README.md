@@ -33,7 +33,7 @@ relative orders of the pcgs: `[2, 3, 5, 3, 3, 3]`
 indices:  [1, 58, 257, 494, 481, 118, 11]
 pc-words: [ f1, f3^2*f5, f3^2*f4*f6^2, f2^2*f3*f4^2*f6^2, f2^2*f3^3*f4*f6, f2*f3*f4^2, f1*f6 ]
 ```
-Four more generating sets of this group were found; all five give isomorphic graphs (nauty).
+All 101 generating sets found for this group give isomorphic graphs (class 1 in the order-810 classification below).
 
 ### Order 800: `SmallGroup(800,517)`, t = 5
 relative orders of the pcgs: `[2, 2, 2, 2, 2, 5, 5]`
@@ -80,7 +80,7 @@ Verify(800, 517, [694,333,597,756,210,12,641,446,82], 5);
 ```
 `tools/edges.g` (`WriteEdges`) regenerates the edge lists, and `python3 tools/check_edges.py FILE` checks one.
 
-## Order 800: classification status
+## Order 800: classification
 
 All 1197 non-abelian groups of order 800 were screened for 4 s each. The 56 groups that ended within 4
 vertices of diameter 3 then got 240 s runs that logged every solution found (2026-12-20/21). The solutions
@@ -107,6 +107,32 @@ sets, 62 in total.
 
 This is a heuristic search, **not a proof of completeness**. Groups that need more than 240 s, or that did
 not come within 4 vertices in the 4 s screen, could have been missed.
+
+## Order 810: classification
+
+The 108 non-abelian groups of order 810 were screened for 3 s at each number t = 1, 3, 5, 7 of involutions
+in S. The 68 (group, t) pairs that ended within 8 vertices of diameter 3 got 120 s runs that logged every
+solution; the 15 pairs then within 2 vertices got 600 s. The solvable groups got more runs: 600 s at their
+t, 300 s at the other t values, and 20 min for groups 21, 44 and 45. The 122 solutions fall into
+**4 isomorphism classes**, from **4 groups**:
+
+| Class | Group | Structure | Involutions in G | t | Distance distribution | \|Aut(Γ)\| | Solutions found | Edge list | Generating sets |
+|------:|-------|-----------|:---:|:---:|-----------------------|:---:|:---:|-----------|-----------------|
+| 1 | `SmallGroup(810,23)` | C5 × (((C9 × C3) ⋊ C3) ⋊ C2) | 9 | 1 | 1, 13, 152, 644 | 2430 | 101 | [`class1_edges.txt`](order810/class1_edges.txt) | [`class1_gensets.txt`](order810/class1_gensets.txt) |
+| 2 | `SmallGroup(810,44)` | C5 × (((C9 × C3) ⋊ C3) ⋊ C2) | 27 | 3 | 1, 13, 154, 642 | 810 | 8 | [`class2_edges.txt`](order810/class2_edges.txt) | [`class2_gensets.txt`](order810/class2_gensets.txt) |
+| 3 | `SmallGroup(810,45)` | C5 × (((C9 × C3) ⋊ C3) ⋊ C2) | 27 | 3 | 1, 13, 156, 640 | 810 | 8 | [`class3_edges.txt`](order810/class3_edges.txt) | [`class3_gensets.txt`](order810/class3_gensets.txt) |
+| 4 | `SmallGroup(810,21)` | C5 × (((C3 × C3 × C3) ⋊ C3) ⋊ C2) | 9 | 1 | 1, 13, 152, 644 | 810 | 5 | [`class4_edges.txt`](order810/class4_edges.txt) | [`class4_gensets.txt`](order810/class4_gensets.txt) |
+
+* Groups 23, 44 and 45 have the same GAP structure description but are pairwise non-isomorphic.
+* Classes 2–4 are GRRs. The automorphism group of class 1 (order 2430) has exactly 3 regular subgroups of
+  order 810, all isomorphic to `SmallGroup(810,23)`. So every class is a Cayley graph of one group only.
+* Class 1 is the record graph in `graphs/edges_13_3_810.txt`. Classes 1 and 4 have the same distance
+  distribution but are not isomorphic.
+* Files follow the same conventions as for order 800. Every class was checked by BFS from every vertex of
+  its edge list, and one generating set per class was checked in GAP.
+* The last 12 solutions (20 min runs) all fell into known classes. Pairs still 2 vertices short after
+  600 s: groups 10, 11, 12, 25 (t = 1), 20, 22, 26, 43, 46 (t = 3), 34 (t = 5), 101 (t = 3, 5), and 44 at t = 1.
+  This is a heuristic search, **not a proof of completeness**.
 
 ## Method
 
