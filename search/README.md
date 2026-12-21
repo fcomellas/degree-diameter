@@ -18,6 +18,11 @@ diameter.
 * `cayley_tabu.c`: tabu search. Each step tries all 4·N single-generator
   replacements, using a precomputed multiplication table. Ties are broken by the
   size of the radius-3 ball. It finds the 1100 graph on Z20 ⋊₂ Z55 in about 9 s.
+* `lift_tabu.c`: tabu search over the voltages of a regular voltage lift of a
+  small base multigraph (loops allowed) on Z_m ⋊ Z_n. It runs one BFS per
+  fibre root, and spanning-tree voltages are fixed to the identity.
+  Usage: `./lift_tabu "k:s-t,..." m n r seconds seed [tenure] [restart_after]`.
+* `run_lift.sh`: runs `lift_tabu` over a slice of a group list.
 * `groups.py`: lists metacyclic groups of order N up to the choice of ⟨r⟩.
 * `run_slice.sh`: runs `cayley_climb` over a slice of the group list.
 
@@ -69,6 +74,26 @@ Closest near-misses (vertices within distance 4 of the identity):
 Every method stalls at exactly 1138/1140 on Z12 ⋊₈ Z95, which suggests that
 this group may not have a diameter-4 Cayley graph of degree 8. Z15 ⋊₄ Z77 got
 closer under tabu search (4 missing, down from 6).
+
+## Third round (21 Dec 2026): voltage lifts, no improvement
+
+The score is the sum over fibre roots of |B4| (target: k·|lift|), so the gap
+counts missing (root, vertex) pairs.
+
+| Base graph (degree 8) | Groups screened | Lift orders | Best gap |
+|---|---|---|---|
+| 2 vertices, 2 loops each + 4 parallel edges | 171 groups of order 552–570, 10 s each | 1104–1140 | 14 (558: Z9 ⋊₅ Z62; 570: Z6 ⋊₁₁ Z95) |
+| 2 vertices, 1 loop each + 6 parallel edges | top 4 groups, 40 s | 1110–1140 | 10 (555: Z15 ⋊₁₀ Z37) |
+| 2 vertices, 3 loops each + 2 parallel edges | top 4, 40 s | | 14 |
+| 2 vertices, 8 parallel edges (bipartite) | top 4, 40 s | | > 400 |
+| 3 vertices, 1 loop each + triple edges | 106 groups of order 368–380, 9–10 s | 1104–1140 | 21 |
+| 4 vertices, 1 loop each + double edges (2K4) | 107 groups of order 276–290, 9–10 s | 1104–1160 | 40 |
+
+Nine-minute tabu runs on the two best 2-vertex lifts got to gaps of 12
+(Z15 ⋊ Z37, 1-loop base) and 12 (Z6 ⋊₁₁ Z95, 2-loop base). With these base
+graphs and metacyclic groups, lifts are not closer than the Cayley search
+(best: 2 vertices missing at 1140). The calibration run on a 2-vertex lift with
+Γ = Z10 ⋊₄ Z55 (order 1100) reached 2187/2200 in 15 s but did not close the gap.
 
 ## Next steps
 

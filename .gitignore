@@ -6,3 +6,10 @@ search/*.hits
 search/i*.log
 search/s*.log
 search/cayley_tabu
+search/lift_tabu
+search/L*.log
+search/V*.log
+search/W*.log
+search/C*.out
+search/X*.out
+search/T*.out
