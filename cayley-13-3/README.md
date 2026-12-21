@@ -1,20 +1,22 @@
 # Large Cayley graphs of degree 13 and diameter 3
 
 New largest known Cayley graphs for the degree–diameter problem with degree Δ = 13 and diameter D = 3,
-found by computer search on 2026-12-20. Previous Cayley record: 684 vertices.
+found by computer search on 2026-12-20/21. Previous Cayley record: 684 vertices.
 The largest known (13,3) graph overall has 856 vertices (Pelekhaty 2021, not a Cayley graph).
 Moore bound: 2042.
 
 | Order | Group | Structure | Involutions in S | Distance distribution | Edge list |
 |------:|-------|-----------|:----------------:|-----------------------|-----------|
-| **800** | `SmallGroup(800,517)` | (C5 × C5) ⋊ (C16 ⋊ C2) | 5 | 1, 13, 152, 634 | [`graphs/edges_13_3_800.txt`](graphs/edges_13_3_800.txt) |
+| **810** | `SmallGroup(810,23)` | C5 × (((C9 × C3) ⋊ C3) ⋊ C2) | 1 | 1, 13, 152, 644 | [`graphs/edges_13_3_810.txt`](graphs/edges_13_3_810.txt) |
+| 800 | `SmallGroup(800,517)` | (C5 × C5) ⋊ (C16 ⋊ C2) | 5 | 1, 13, 152, 634 | [`graphs/edges_13_3_800.txt`](graphs/edges_13_3_800.txt) |
 | 798 | `SmallGroup(798,2)` | D14 × (C19 ⋊ C3) = Z133 ⋊ Z6 | 1 | 1, 13, 152, 632 | [`graphs/edges_13_3_798.txt`](graphs/edges_13_3_798.txt) |
 | 780 | `SmallGroup(780,18)` | C5 ⋊ (C13 ⋊ C12) = Z65 ⋊ Z12 | 1 | 1, 13, 148, 618 | [`graphs/edges_13_3_780.txt`](graphs/edges_13_3_780.txt) |
 
-All three graphs are 13-regular with diameter 3. Each was checked twice: in GAP, by breadth-first search
+All four graphs are 13-regular with diameter 3. Each was checked twice: in GAP, by breadth-first search
 over the group from the identity, and on the edge list, by breadth-first search from every vertex
 (`tools/check_edges.py`). The order-800 graph has automorphism group of order exactly 800 (nauty), so it is a
 graphical regular representation: a Cayley graph of `SmallGroup(800,517)` and of no other group.
+The order-810 graph has automorphism group of order 2430 = 3 · 810, so it is not a GRR.
 
 ## Generating sets
 
@@ -24,6 +26,14 @@ involutions, and every other entry `x` contributes both `x` and `x^-1`. Elements
 * **indices**: 0-based positions in `AsSSortedList(SmallGroup(n,i))`;
 * **pc-words** in the generators `f1, f2, ...` of `Pcgs(SmallGroup(n,i))`
   (GAP 4.12.1, SmallGrp library 1.5.3).
+
+### Order 810: `SmallGroup(810,23)`, t = 1
+relative orders of the pcgs: `[2, 3, 5, 3, 3, 3]`
+```
+indices:  [1, 58, 257, 494, 481, 118, 11]
+pc-words: [ f1, f3^2*f5, f3^2*f4*f6^2, f2^2*f3*f4^2*f6^2, f2^2*f3^3*f4*f6, f2*f3*f4^2, f1*f6 ]
+```
+Four more generating sets of this group were found; all five give isomorphic graphs (nauty).
 
 ### Order 800: `SmallGroup(800,517)`, t = 5
 relative orders of the pcgs: `[2, 2, 2, 2, 2, 5, 5]`
