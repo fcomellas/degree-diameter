@@ -15,6 +15,9 @@ diameter.
 * `cayley_climb.c`: hill-climbing, with optional simulated annealing, on the
   number of vertices within distance 4 of the identity. A move replaces one
   generator (an involution or an {a, a⁻¹} pair).
+* `cayley_tabu.c`: tabu search. Each step tries all 4·N single-generator
+  replacements, using a precomputed multiplication table. Ties are broken by the
+  size of the radius-3 ball. It finds the 1100 graph on Z20 ⋊₂ Z55 in about 9 s.
 * `groups.py`: lists metacyclic groups of order N up to the choice of ⟨r⟩.
 * `run_slice.sh`: runs `cayley_climb` over a slice of the group list.
 
@@ -51,6 +54,21 @@ Closest near-misses (vertices within distance 4 of the identity):
 | 1134 | Z6 ⋊₇₃ Z189   | 1128 / 1134  |
 
 `screening_summary.txt` has the columns: missing vertices, N, m, n, r, best.
+
+## Second round (21 Dec 2026): longer runs, still no improvement
+
+| Group | Method, time | Best reached |
+|---|---|---|
+| Z12 ⋊_r Z95, all 11 classes of r | hill-climbing, 80 s each | 1138/1140 (r=8), 1136 (r=7) |
+| Z12 ⋊₈ Z95 | hill-climbing 9 min + annealing 9 min | 1138/1140 |
+| Z12 ⋊₈ Z95 | tabu, 1.5 min + 9 min | 1138/1140 |
+| Z12 ⋊₇ Z95 | tabu, 9 min | 1136/1140 |
+| Z9 ⋊₂₂ Z127 | tabu, 9 min | 1137/1143 |
+| Z15 ⋊₄ Z77 | tabu, 9 min | 1151/1155 |
+
+Every method stalls at exactly 1138/1140 on Z12 ⋊₈ Z95, which suggests that
+this group may not have a diameter-4 Cayley graph of degree 8. Z15 ⋊₄ Z77 got
+closer under tabu search (4 missing, down from 6).
 
 ## Next steps
 
