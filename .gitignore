@@ -1,0 +1,7 @@
+search/cayley_search
+search/cayley_climb
+search/*.out
+search/*.err
+search/*.hits
+search/i*.log
+search/s*.log
