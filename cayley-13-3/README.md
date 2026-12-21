@@ -83,7 +83,7 @@ Verify(800, 517, [694,333,597,756,210,12,641,446,82], 5);
 ## Order 800: classification status
 
 All 1197 non-abelian groups of order 800 were screened for 4 s each. The 56 groups that ended within 4
-vertices of diameter 3 then got 240 s runs that logged every solution found (2026-12-20/21). The 16 solutions
+vertices of diameter 3 then got 240 s runs that logged every solution found (2026-12-20/21). The solutions
 fall into **5 isomorphism classes**, from **3 groups** (nauty canonical forms, `tools/classify.py`).
 The other 53 groups gave no solution. Every class has `|Aut(Γ)| = 800` (it is a graphical regular
 representation), so it is a Cayley graph of its own group only.
@@ -92,18 +92,21 @@ representation), so it is a Cayley graph of its own group only.
 |------:|-------|-----------|:---:|-----------------------|:---:|-----------|-----------------|
 | 1 | `SmallGroup(800,517)` | (C5 × C5) ⋊ (C16 ⋊ C2) | 5 | 1, 13, 152, 634 | 7 | [`class1_edges.txt`](order800/class1_edges.txt) | [`class1_gensets.txt`](order800/class1_gensets.txt) |
 | 2 | `SmallGroup(800,515)` | (C5 × C5) ⋊ ((C8 ⋊ C2) ⋊ C2) | 3 | 1, 13, 154, 632 | 4 | [`class2_edges.txt`](order800/class2_edges.txt) | [`class2_gensets.txt`](order800/class2_gensets.txt) |
-| 3 | `SmallGroup(800,432)` | (C5 × C5) ⋊ (C4 . D8) | 5 | 1, 13, 148, 638 | 2 | [`class3_edges.txt`](order800/class3_edges.txt) | [`class3_gensets.txt`](order800/class3_gensets.txt) |
-| 4 | `SmallGroup(800,432)` | (C5 × C5) ⋊ (C4 . D8) | 5 | 1, 13, 150, 636 | 2 | [`class4_edges.txt`](order800/class4_edges.txt) | [`class4_gensets.txt`](order800/class4_gensets.txt) |
-| 5 | `SmallGroup(800,432)` | (C5 × C5) ⋊ (C4 . D8) | 5 | 1, 13, 152, 634 | 1 | [`class5_edges.txt`](order800/class5_edges.txt) | [`class5_gensets.txt`](order800/class5_gensets.txt) |
+| 3 | `SmallGroup(800,432)` | (C5 × C5) ⋊ (C4 . D8) | 5 | 1, 13, 148, 638 | 14 | [`class3_edges.txt`](order800/class3_edges.txt) | [`class3_gensets.txt`](order800/class3_gensets.txt) |
+| 4 | `SmallGroup(800,432)` | (C5 × C5) ⋊ (C4 . D8) | 5 | 1, 13, 150, 636 | 5 | [`class4_edges.txt`](order800/class4_edges.txt) | [`class4_gensets.txt`](order800/class4_gensets.txt) |
+| 5 | `SmallGroup(800,432)` | (C5 × C5) ⋊ (C4 . D8) | 5 | 1, 13, 152, 634 | 32 | [`class5_edges.txt`](order800/class5_edges.txt) | [`class5_gensets.txt`](order800/class5_gensets.txt) |
 
 Class 1 is the graph in `graphs/edges_13_3_800.txt` (both earlier generating sets belong to it). Each line of
 a `classK_gensets.txt` file is `800 <SmallGroup id> t=<t> units: <S0 as indices>`, in the same index
 convention as above. Edge lists in `order800/` use the same vertex numbering for their own group. Every class
 was checked by BFS from every vertex of its edge list, and one generating set per class was checked in GAP.
 
-This is a heuristic search, **not a proof of completeness**. More classes may exist, especially in
-`SmallGroup(800,432)`, where each class turned up only once or twice. Groups that need more than 240 s, or
-that did not come within 4 vertices in the 4 s screen, could also have been missed.
+A further 46 solutions in `SmallGroup(800,432)` (three 300–400 s runs with t = 5) all fell into classes
+3–5, which have now been hit 14, 5 and 32 times. The "Solutions found" column counts distinct generating
+sets, 62 in total.
+
+This is a heuristic search, **not a proof of completeness**. Groups that need more than 240 s, or that did
+not come within 4 vertices in the 4 s screen, could have been missed.
 
 ## Method
 

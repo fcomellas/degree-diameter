@@ -10,6 +10,8 @@
 //   mode 3: exhaustive two-unit repair from given units  (extra = the units)
 //   mode 4: collect solutions; extra = output prefix, writes <prefix>_sols.txt and <prefix>_g6.txt
 //   mode 9: self-test of the incremental evaluation
+// Environment overrides: TENURE (tabu tenure, default 7 + number of units), STALL (iterations without
+// improvement before a random perturbation, default 400).
 // A "unit" is either an involution or a representative x of a pair {x, x^-1}; units are 0-based
 // element indices of the group file, which for SmallGroups are positions in AsSSortedList(G).
 // On success (modes 0-2) the solution and its edge list are written to found/ (directory must exist).
@@ -221,6 +223,9 @@ static int run(int mode, int t, double tend, int *bestU, long *evals) {
   for (int g = 0; g < N; g++) W[g] = 1;
   long it = 0;
   int tenure = 7 + nunits;
+  { const char *e = getenv("TENURE"); if (e) tenure = atoi(e); }
+  int stall_lim = (mode == 2 ? 2000 : 400);
+  { const char *e = getenv("STALL"); if (e) stall_lim = atoi(e); }
   while (now() < tend) {
     it++;
     if (mode == 0) {
@@ -275,7 +280,7 @@ static int run(int mode, int t, double tend, int *bestU, long *evals) {
         for (int g = 0; g < N; g++) if (stamp[g] != st) W[g] += 1;
       }
       if (cur > best) stall = 0; else stall++;
-      if (stall > (mode == 2 ? 2000 : 400)) {
+      if (stall > stall_lim) {
         for (int r = 0; r < 3; r++) {
           int j = rndn(nunits), y;
           do { y = (j < t) ? invols[rndn(ninv)] : pairs[rndn(npairs)]; } while (inU(U, y, j));
