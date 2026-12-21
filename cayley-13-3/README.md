@@ -7,16 +7,18 @@ Moore bound: 2042.
 
 | Order | Group | Structure | Involutions in S | Distance distribution | Edge list |
 |------:|-------|-----------|:----------------:|-----------------------|-----------|
-| **810** | `SmallGroup(810,23)` | C5 × (((C9 × C3) ⋊ C3) ⋊ C2) | 1 | 1, 13, 152, 644 | [`graphs/edges_13_3_810.txt`](graphs/edges_13_3_810.txt) |
+| **816** | `SmallGroup(816,191)` | C6 × (C17 ⋊ C8) | 3 | 1, 13, 156, 646 | [`graphs/edges_13_3_816.txt`](graphs/edges_13_3_816.txt) |
+| 810 | `SmallGroup(810,23)` | C5 × (((C9 × C3) ⋊ C3) ⋊ C2) | 1 | 1, 13, 152, 644 | [`graphs/edges_13_3_810.txt`](graphs/edges_13_3_810.txt) |
 | 800 | `SmallGroup(800,517)` | (C5 × C5) ⋊ (C16 ⋊ C2) | 5 | 1, 13, 152, 634 | [`graphs/edges_13_3_800.txt`](graphs/edges_13_3_800.txt) |
 | 798 | `SmallGroup(798,2)` | D14 × (C19 ⋊ C3) = Z133 ⋊ Z6 | 1 | 1, 13, 152, 632 | [`graphs/edges_13_3_798.txt`](graphs/edges_13_3_798.txt) |
 | 780 | `SmallGroup(780,18)` | C5 ⋊ (C13 ⋊ C12) = Z65 ⋊ Z12 | 1 | 1, 13, 148, 618 | [`graphs/edges_13_3_780.txt`](graphs/edges_13_3_780.txt) |
 
-All four graphs are 13-regular with diameter 3. Each was checked twice: in GAP, by breadth-first search
+All five graphs are 13-regular with diameter 3. Each was checked twice: in GAP, by breadth-first search
 over the group from the identity, and on the edge list, by breadth-first search from every vertex
 (`tools/check_edges.py`). The order-800 graph has automorphism group of order exactly 800 (nauty), so it is a
 graphical regular representation: a Cayley graph of `SmallGroup(800,517)` and of no other group.
 The order-810 graph has automorphism group of order 2430 = 3 · 810, so it is not a GRR.
+The order-816 graph has automorphism group of order exactly 816, so it is a GRR of `SmallGroup(816,191)`.
 
 ## Generating sets
 
@@ -26,6 +28,15 @@ involutions, and every other entry `x` contributes both `x` and `x^-1`. Elements
 * **indices**: 0-based positions in `AsSSortedList(SmallGroup(n,i))`;
 * **pc-words** in the generators `f1, f2, ...` of `Pcgs(SmallGroup(n,i))`
   (GAP 4.12.1, SmallGrp library 1.5.3).
+
+### Order 816: `SmallGroup(816,191)`, t = 3
+relative orders of the pcgs: `[2, 2, 3, 2, 2, 17]`
+```
+indices:  [5, 274, 562, 618, 111, 90, 249, 310]
+pc-words: [ f5, f2*f5*f6^6, f2*f5*f6^12, f3*f5*f6^13, f1*f3^2*f6^2, f3*f4*f6^2, f1*f2*f4*f6^5, f1*f5*f6^7 ]
+```
+The group has 35 involutions and centre of order 6. The graph was found in a 60 s tabu run at t = 3 during a
+deeper re-screen of orders 812–830 (see Method).
 
 ### Order 810: `SmallGroup(810,23)`, t = 1
 relative orders of the pcgs: `[2, 3, 5, 3, 3, 3]`
@@ -146,8 +157,12 @@ t, 300 s at the other t values, and 20 min for groups 21, 44 and 45. The 122 sol
   distance 3. Odd orders are impossible because the degree is odd, so `S` must contain an involution.
 * Search coverage above 780: non-abelian groups of every even order from 782 to 860 were screened for
   2–4 s each. Orders with more than 60–80 groups were randomly sampled (order 800: all 1197 non-abelian
-  groups). About 330 split metacyclic groups of orders 820–1000 were also screened. The closest misses were orders 810 (one vertex short) and 816, 840 (two short), even after
-  300 s runs. All of this is heuristic: no search here proves that a larger Cayley graph does not exist.
+  groups). About 330 split metacyclic groups of orders 820–1000 were also screened. The closest misses in that first pass were orders 820 (one vertex short) and 816, 840 (two short), even after
+  300 s runs.
+* Deeper re-screen (order 816 found here): every non-abelian group of order 812–830 that came within 25 vertices
+  in the short screens got 60 s at each t = 1, 3, 5 (restarts every 15 s, `search2` mode 4). The order-816 graph
+  turned up in `SmallGroup(816,191)` at t = 3, a group that was 8 short in its earlier 4 s screen.
+* All of this is heuristic: no search here proves that a larger Cayley graph does not exist.
 
 ## Tools
 
